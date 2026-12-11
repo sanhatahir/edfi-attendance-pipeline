@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: attendance_inputs
+    schema: main
+    tables:
+      - name: school_calendar
+      - name: enrollments
+      - name: attendance_events
+      - name: deliveries

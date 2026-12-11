@@ -1,0 +1,11 @@
+{
+  "studentReference": {"studentUniqueId": {{ student_id | tojson }}},
+  "schoolReference": {"schoolId": {{ school_id | int }}},
+  "sessionReference": {
+    "schoolId": {{ school_id | int }},
+    "schoolYear": {{ school_year | int }},
+    "sessionName": {{ session_name | tojson }}
+  },
+  "eventDate": {{ attendance_date | tojson }},
+  "attendanceEventCategoryDescriptor": {{ attendance_category_descriptor | tojson }}
+}

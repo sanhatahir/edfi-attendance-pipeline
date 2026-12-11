@@ -1,0 +1,8 @@
+attendance_demo:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ATTENDANCE_DB_PATH', 'output/district_a/attendance.duckdb') }}"
+      schema: reporting
+      threads: 1

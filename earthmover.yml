@@ -1,0 +1,37 @@
+version: 2
+
+config:
+  output_dir: ./output/district_a/
+
+sources:
+  district_a:
+    file: ./data/school_attendences/district_a.csv
+    header_rows: 1
+    expect:
+      - "attendance_code in ['P', 'A', 'T']"
+
+transformations:
+  attendance_events:
+    source: $sources.district_a
+    operations:
+      - operation: rename_columns
+        columns:
+          attendance_code: attendance_category_descriptor
+      - operation: map_values
+        column: attendance_category_descriptor
+        mapping:
+          P: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#In Attendance'
+          # The synthetic A code represents an unexcused absence in this demo.
+          A: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#Unexcused Absence'
+          T: 'uri://ed-fi.org/AttendanceEventCategoryDescriptor#Tardy'
+      - operation: add_columns
+        columns:
+          school_year: '2027'
+          session_name: '2026-2027 Fall Semester'
+
+destinations:
+  student_school_attendance_events:
+    source: $transformations.attendance_events
+    template: ./templates/student_school_attendance_event.jsont
+    extension: jsonl
+    linearize: True

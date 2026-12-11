@@ -1,0 +1,5 @@
+name: attendance_demo
+version: '1.0.0'
+profile: attendance_demo
+model-paths: [models]
+clean-targets: [target]

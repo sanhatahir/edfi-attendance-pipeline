@@ -1,0 +1,3 @@
+district_id,school_id,student_id,enrollment_start_date,enrollment_end_date
+district_a,1001,A001,2026-09-14,2026-09-15
+district_a,1001,A002,2026-09-14,2026-09-15

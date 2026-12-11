@@ -1,0 +1,3 @@
+district_id,school_id,calendar_date,is_instructional_day
+district_a,1001,2026-09-14,true
+district_a,1001,2026-09-15,true
